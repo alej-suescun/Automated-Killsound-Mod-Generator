@@ -15,7 +15,7 @@ import javax.swing.*;
  * @author suesc
  */
 public class VentanaPrincipal extends JFrame{
-    protected final static String TITULO_VENTANA = "AUTOMATED KILLSOUND MOD GENERATOR";
+    protected final static String TITULO_VENTANA = "Automated Killsound Mod Generator";
     protected final static String RESOURCE_FOLDER = "/resources/";
     protected final static String ICONS_FOLDER = (RESOURCE_FOLDER+"icons/");
     private JTextField txtNombreMod, txtPathMod;
