@@ -122,7 +122,9 @@ public class ModKillsoundMultiple extends Mod{
         
         crearSoundScript();
     }
-    
+    /**
+     * Metodo que genera el archivo txt soundscript
+     */
     private void crearSoundScript(){
         String nombreMod = getNombreMod();
         String rutaMod = getRutaMod();
@@ -135,6 +137,11 @@ public class ModKillsoundMultiple extends Mod{
         ArchivosManager.crearArchivoTXT(rutaScripts, NOMBRE_ARCHIVO_SOUNDSCRIPT_MVM, contenido);
     }
     
+    /**
+     * Metodo para generar el contenido del soundscript
+     * @param nKillsounds numero de killsounds que tiene el mod
+     * @return un string con el contenido del soundscript
+     */
     private String crearContenidoSoundScript(int nKillsounds){
         StringBuilder sb = new StringBuilder();
         //dato curioso esta parte lleva desde el script original y simplemente se ha adaptado tanto
@@ -156,9 +163,9 @@ public class ModKillsoundMultiple extends Mod{
 
         sb.append("\n\t{");
         // LOS KILLSOUNDS
-        sb.append("\n        \"wave\" \")ui/killsound.wav\"");
+        sb.append("\n\t\t\"wave\"	\")ui/killsound.wav\"");
         for (int i = 2; i <= nKillsounds; i++) {
-            sb.append("\n        \"wave\" \")ui/killsound").append(i).append(".wav\"");
+            sb.append("\n\t\t\"wave\"	\")ui/killsound").append(i).append(".wav\"");
         }
         sb.append("\n\t}");
         sb.append("\n}");
