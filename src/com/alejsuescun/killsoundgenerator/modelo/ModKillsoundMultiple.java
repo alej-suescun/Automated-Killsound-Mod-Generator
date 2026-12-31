@@ -122,6 +122,7 @@ public class ModKillsoundMultiple extends Mod{
         
         crearSoundScript();
     }
+    
     /**
      * Metodo que genera el archivo txt soundscript
      */
@@ -130,11 +131,29 @@ public class ModKillsoundMultiple extends Mod{
         String rutaMod = getRutaMod();
         String rutaBaseConcatenada = ArchivosManager.concatDosRutas(rutaMod, nombreMod);
         String rutaScripts = ArchivosManager.concatDosRutas(rutaBaseConcatenada, NOMBRE_CARPETA_SCRIPTS);
-        String contenido = crearContenidoSoundScript(arrayKillsounds.size());
+        /*String contenido = crearContenidoSoundScript(arrayKillsounds.size());
         System.out.println("Creando archivo soundscript para casual y comunitario...");
         ArchivosManager.crearArchivoTXT(rutaScripts, NOMBRE_ARCHIVO_SOUNDSCRIPT, contenido);
         System.out.println("Creando archivo soundscript para mann vs machine...");
-        ArchivosManager.crearArchivoTXT(rutaScripts, NOMBRE_ARCHIVO_SOUNDSCRIPT_MVM, contenido);
+        ArchivosManager.crearArchivoTXT(rutaScripts, NOMBRE_ARCHIVO_SOUNDSCRIPT_MVM, contenido);*/
+        
+        copiarYpegarPlantillasSoundscript(rutaScripts);
+    }
+    
+    /**
+     * Metodo que copia y pega las plantillas de los soundscripts dentro de los scripts del mod
+     * @param rutaScripts 
+     */
+    private void copiarYpegarPlantillasSoundscript(String rutaScripts){
+        String nombrePlantilla = "_plantilla";
+        String soundscriptPlantilla = PATH_PLANTILLAS_SOUNDSCRIPTS+NOMBRE_ARCHIVO_SOUNDSCRIPT+nombrePlantilla+EXTENSION_ARCHIVO_SOUNDSCRIPT;
+        String soundscriptMvmPlantilla = PATH_PLANTILLAS_SOUNDSCRIPTS+NOMBRE_ARCHIVO_SOUNDSCRIPT+nombrePlantilla+EXTENSION_ARCHIVO_SOUNDSCRIPT;
+        String rutaSoundscript = ArchivosManager.concatDosRutas(rutaScripts, NOMBRE_ARCHIVO_SOUNDSCRIPT+EXTENSION_ARCHIVO_SOUNDSCRIPT);
+        String rutaSoundscriptMvm = ArchivosManager.concatDosRutas(rutaScripts, NOMBRE_ARCHIVO_SOUNDSCRIPT_MVM+EXTENSION_ARCHIVO_SOUNDSCRIPT);
+        
+        System.out.println("Creando soundscripts...");
+        ArchivosManager.copiarYpegarRecurso(soundscriptPlantilla, rutaSoundscript);
+        ArchivosManager.copiarYpegarRecurso(soundscriptMvmPlantilla, rutaSoundscriptMvm);
     }
     
     /**

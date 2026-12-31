@@ -1,3 +1,7 @@
+// ARCHIVO EDITADO AUTOMATICAMENTE
+// SCRIPT: https://github.com/alej-suescun/Automated-Killsound-Mod-Generator
+// POR ASD++
+
 // Channels
 //	CHAN_AUTO		= 0,
 //	CHAN_WEAPON		= 1,
@@ -7564,15 +7568,17 @@
 //  Weapon Kill (Ding a lings)
 // ------------------------------------------------------------------------------------ //
 
-"Player.KillSoundDefaultDing"
-{
-	"channel"		"CHAN_STATIC"
-	"volume"		"1"
-	"soundlevel"  	"SNDLVL_NONE"	
-	"pitch"			"PITCH_NORM"
+//"Player.KillSoundDefaultDing"
+//{
+//	"channel"		"CHAN_STATIC"
+//	"volume"		"1"
+//	"soundlevel"  	"SNDLVL_NONE"	
+//	"pitch"			"PITCH_NORM"
+//
+//	"wave"	")ui/killsound.wav"
+//}
 
-	"wave"	")ui/killsound.wav"
-}
+// Killsounds
 
 "Player.KillSoundBeepo"
 {

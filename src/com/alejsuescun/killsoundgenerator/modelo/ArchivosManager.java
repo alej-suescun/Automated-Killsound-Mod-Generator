@@ -10,6 +10,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -253,6 +254,29 @@ public class ArchivosManager {
             System.out.println("        Se copio el archivo \""+pathArchivoOld+"\" en \""+pathArchivoNew+"\"");
         } catch (IOException ex) {
             System.err.println("    No se pudo copiar archivo \""+pathArchivoOld+"\" en \""+pathArchivoNew+"\"");
+        }
+
+    }
+    
+    /**
+     * Metodo para copiar y pegar un recurso del programa hacia otro lado
+     * @param pathRecurso String de donde esta el recurso
+     * @param pathArchivoNew String de hacia donde mover el archivo
+     */
+    public static void copiarYpegarRecurso(String pathRecurso, String pathArchivoNew){
+        System.out.println("\tCopiando el recurso \""+pathRecurso+"\" en \""+pathArchivoNew+"\"");
+        try {
+            InputStream recurso = ArchivosManager.class.getResourceAsStream(pathRecurso);
+            if (recurso == null) {
+                System.err.println("\t\tNo se encontro el recurso: \""+pathRecurso+"\"");
+                throw new IOException();
+            }
+            Path targetFile  = Paths.get(pathArchivoNew);
+            
+            Files.copy(recurso, targetFile, StandardCopyOption.REPLACE_EXISTING);
+            System.out.println("\tSe copio el recurso \""+pathRecurso+"\" en \""+pathArchivoNew+"\"");
+        } catch (IOException ex) {
+            System.err.println("\tNo se pudo copiar el recurso \""+pathRecurso+"\" en \""+pathArchivoNew+"\"");
         }
 
     }

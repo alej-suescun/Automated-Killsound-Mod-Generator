@@ -21,9 +21,17 @@ public abstract class Mod {
      */
     public static final String NOMBRE_ARCHIVO_SOUNDSCRIPT = "game_sounds_weapons";
     /**
-     * nombre que debe tener el archivo soundscript para juego normal
+     * nombre que debe tener el archivo soundscript para Mann vs Machine
      */
     public static final String NOMBRE_ARCHIVO_SOUNDSCRIPT_MVM = "mvm_level_sounds";
+    /**
+     * extension que debe tener el archivo soundscript
+     */
+    public static final String EXTENSION_ARCHIVO_SOUNDSCRIPT = ".txt";
+    /**
+     * lugar de donde estan las plantillas de los dos soundscripts
+     */
+    public static final String PATH_PLANTILLAS_SOUNDSCRIPTS = "/resources/base/soundscript/";
     /**
      * nombre que debe tener la carpeta donde va el soundscript
      * de acuerdo a <a href="https://developer.valvesoftware.com/wiki/Soundscripts">Valve Developer Community</a>
